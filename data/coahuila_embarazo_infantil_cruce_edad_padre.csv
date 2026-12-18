@@ -1,0 +1,344 @@
+universo,edad_madre,edad_padre,clasificacion_padre,brecha_anios
+residencia,13,no especificado,no especificado,
+residencia,14,23,adulto,9
+residencia,13,14,menor de edad,1
+residencia,14,24,adulto,10
+residencia,14,17,menor de edad,3
+residencia,14,14,menor de edad,0
+residencia,14,16,menor de edad,2
+residencia,14,24,adulto,10
+residencia,14,15,menor de edad,1
+residencia,14,no especificado,no especificado,
+residencia,14,no especificado,no especificado,
+residencia,14,17,menor de edad,3
+residencia,13,16,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,15,menor de edad,1
+residencia,14,23,adulto,9
+residencia,14,17,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,no especificado,no especificado,
+residencia,14,17,menor de edad,3
+residencia,14,18,adulto,4
+residencia,14,16,menor de edad,2
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,13,17,menor de edad,4
+residencia,12,12,menor de edad,0
+residencia,14,no especificado,no especificado,
+residencia,13,24,adulto,11
+residencia,14,38,adulto,24
+residencia,14,20,adulto,6
+residencia,14,14,menor de edad,0
+residencia,14,14,menor de edad,0
+residencia,14,18,adulto,4
+residencia,14,no especificado,no especificado,
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,14,no especificado,no especificado,
+residencia,14,17,menor de edad,3
+residencia,14,19,adulto,5
+residencia,14,22,adulto,8
+residencia,14,no especificado,no especificado,
+residencia,14,no especificado,no especificado,
+residencia,14,16,menor de edad,2
+residencia,14,17,menor de edad,3
+residencia,14,14,menor de edad,0
+residencia,14,17,menor de edad,3
+residencia,14,14,menor de edad,0
+residencia,14,17,menor de edad,3
+residencia,14,18,adulto,4
+residencia,14,16,menor de edad,2
+residencia,14,15,menor de edad,1
+residencia,13,no especificado,no especificado,
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,13,18,adulto,5
+residencia,14,19,adulto,5
+residencia,13,15,menor de edad,2
+residencia,14,14,menor de edad,0
+residencia,14,16,menor de edad,2
+residencia,14,18,adulto,4
+residencia,14,15,menor de edad,1
+residencia,13,no especificado,no especificado,
+residencia,14,22,adulto,8
+residencia,14,16,menor de edad,2
+residencia,14,16,menor de edad,2
+residencia,13,no especificado,no especificado,
+residencia,14,18,adulto,4
+residencia,14,19,adulto,5
+residencia,13,13,menor de edad,0
+residencia,13,23,adulto,10
+residencia,14,16,menor de edad,2
+residencia,14,19,adulto,5
+residencia,14,16,menor de edad,2
+residencia,11,36,adulto,25
+residencia,14,17,menor de edad,3
+residencia,14,16,menor de edad,2
+residencia,14,19,adulto,5
+residencia,14,15,menor de edad,1
+residencia,14,14,menor de edad,0
+residencia,14,17,menor de edad,3
+residencia,14,20,adulto,6
+residencia,14,15,menor de edad,1
+residencia,14,24,adulto,10
+residencia,14,18,adulto,4
+residencia,14,15,menor de edad,1
+residencia,14,20,adulto,6
+residencia,12,14,menor de edad,2
+residencia,14,20,adulto,6
+residencia,14,19,adulto,5
+residencia,14,14,menor de edad,0
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,14,14,menor de edad,0
+residencia,14,no especificado,no especificado,
+residencia,14,19,adulto,5
+residencia,13,13,menor de edad,0
+residencia,14,20,adulto,6
+residencia,14,17,menor de edad,3
+residencia,14,16,menor de edad,2
+residencia,14,14,menor de edad,0
+residencia,14,15,menor de edad,1
+residencia,14,19,adulto,5
+residencia,14,no especificado,no especificado,
+residencia,14,22,adulto,8
+residencia,14,17,menor de edad,3
+residencia,13,16,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,16,menor de edad,2
+residencia,13,18,adulto,5
+residencia,13,18,adulto,5
+residencia,14,no especificado,no especificado,
+residencia,14,18,adulto,4
+residencia,13,no especificado,no especificado,
+residencia,14,no especificado,no especificado,
+residencia,14,20,adulto,6
+residencia,14,14,menor de edad,0
+residencia,14,no especificado,no especificado,
+residencia,14,no especificado,no especificado,
+residencia,14,16,menor de edad,2
+residencia,12,14,menor de edad,2
+residencia,14,14,menor de edad,0
+residencia,13,17,menor de edad,4
+residencia,14,17,menor de edad,3
+residencia,14,16,menor de edad,2
+residencia,14,15,menor de edad,1
+residencia,14,35,adulto,21
+residencia,14,19,adulto,5
+residencia,14,20,adulto,6
+residencia,14,16,menor de edad,2
+residencia,14,21,adulto,7
+residencia,14,15,menor de edad,1
+residencia,14,16,menor de edad,2
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,14,17,menor de edad,3
+residencia,13,16,menor de edad,3
+residencia,14,15,menor de edad,1
+residencia,13,14,menor de edad,1
+residencia,14,17,menor de edad,3
+residencia,14,16,menor de edad,2
+residencia,14,no especificado,no especificado,
+residencia,13,15,menor de edad,2
+residencia,14,28,adulto,14
+residencia,14,19,adulto,5
+residencia,14,22,adulto,8
+residencia,14,17,menor de edad,3
+residencia,14,15,menor de edad,1
+residencia,14,15,menor de edad,1
+residencia,14,17,menor de edad,3
+residencia,14,20,adulto,6
+residencia,12,no especificado,no especificado,
+residencia,14,17,menor de edad,3
+residencia,14,24,adulto,10
+residencia,14,20,adulto,6
+residencia,14,18,adulto,4
+residencia,14,18,adulto,4
+residencia,14,17,menor de edad,3
+residencia,14,17,menor de edad,3
+residencia,14,18,adulto,4
+residencia,14,20,adulto,6
+residencia,14,31,adulto,17
+residencia,14,16,menor de edad,2
+residencia,14,no especificado,no especificado,
+residencia,14,14,menor de edad,0
+residencia,14,16,menor de edad,2
+residencia,14,15,menor de edad,1
+ocurrencia,13,no especificado,no especificado,
+ocurrencia,14,23,adulto,9
+ocurrencia,13,14,menor de edad,1
+ocurrencia,14,24,adulto,10
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,24,adulto,10
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,18,adulto,4
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,17,menor de edad,3
+ocurrencia,13,16,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,23,adulto,9
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,18,adulto,4
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,15,menor de edad,1
+ocurrencia,13,17,menor de edad,4
+ocurrencia,12,12,menor de edad,0
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,13,24,adulto,11
+ocurrencia,14,38,adulto,24
+ocurrencia,14,20,adulto,6
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,18,adulto,4
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,19,adulto,5
+ocurrencia,14,22,adulto,8
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,18,adulto,4
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,15,menor de edad,1
+ocurrencia,13,no especificado,no especificado,
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,15,menor de edad,1
+ocurrencia,13,18,adulto,5
+ocurrencia,14,19,adulto,5
+ocurrencia,13,15,menor de edad,2
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,18,adulto,4
+ocurrencia,14,15,menor de edad,1
+ocurrencia,13,no especificado,no especificado,
+ocurrencia,14,22,adulto,8
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,16,menor de edad,2
+ocurrencia,13,no especificado,no especificado,
+ocurrencia,14,18,adulto,4
+ocurrencia,14,19,adulto,5
+ocurrencia,13,13,menor de edad,0
+ocurrencia,13,23,adulto,10
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,19,adulto,5
+ocurrencia,14,16,menor de edad,2
+ocurrencia,11,36,adulto,25
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,19,adulto,5
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,20,adulto,6
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,24,adulto,10
+ocurrencia,14,18,adulto,4
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,20,adulto,6
+ocurrencia,12,14,menor de edad,2
+ocurrencia,14,20,adulto,6
+ocurrencia,14,19,adulto,5
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,19,adulto,5
+ocurrencia,13,13,menor de edad,0
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,20,adulto,6
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,19,adulto,5
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,22,adulto,8
+ocurrencia,14,17,menor de edad,3
+ocurrencia,13,16,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,16,menor de edad,2
+ocurrencia,13,18,adulto,5
+ocurrencia,13,18,adulto,5
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,18,adulto,4
+ocurrencia,13,no especificado,no especificado,
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,20,adulto,6
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,16,menor de edad,2
+ocurrencia,12,14,menor de edad,2
+ocurrencia,14,14,menor de edad,0
+ocurrencia,13,17,menor de edad,4
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,35,adulto,21
+ocurrencia,14,19,adulto,5
+ocurrencia,14,20,adulto,6
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,21,adulto,7
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,17,menor de edad,3
+ocurrencia,13,16,menor de edad,3
+ocurrencia,14,15,menor de edad,1
+ocurrencia,13,14,menor de edad,1
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,13,15,menor de edad,2
+ocurrencia,14,28,adulto,14
+ocurrencia,14,19,adulto,5
+ocurrencia,14,22,adulto,8
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,15,menor de edad,1
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,20,adulto,6
+ocurrencia,12,no especificado,no especificado,
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,24,adulto,10
+ocurrencia,14,20,adulto,6
+ocurrencia,14,18,adulto,4
+ocurrencia,14,18,adulto,4
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,18,adulto,4
+ocurrencia,14,17,menor de edad,3
+ocurrencia,14,20,adulto,6
+ocurrencia,14,31,adulto,17
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,no especificado,no especificado,
+ocurrencia,14,14,menor de edad,0
+ocurrencia,14,16,menor de edad,2
+ocurrencia,14,15,menor de edad,1
