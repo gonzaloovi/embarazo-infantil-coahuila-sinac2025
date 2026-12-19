@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embarazo infantil en Coahuila — SINAC 2025</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page-plane:     #f9f9f9;
+    --surface-1:      #ffffff;
+    --text-primary:   #191919;
+    --text-secondary: #666666;
+    --gridline:       #e7e7e7;
+    --baseline:       #c2c2c2;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #257de0; /* Residencia */
+    --series-2:       #f47230; /* Ocurrencia */
+    --seq-500:        #2370cd;
+    --seq-300:        #6aabf1;
+    --success:        #006c10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page-plane:     #0b0b0b;
+      --surface-1:      #191919;
+      --text-primary:   #efefef;
+      --text-secondary: #9c9c9c;
+      --gridline:       #303030;
+      --baseline:       #474747;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #338ced;
+      --series-2:       #e76624;
+      --seq-500:        #338ced;
+      --seq-300:        #1757ac;
+      --success:        #53c556;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-plane:     #0b0b0b;
+    --surface-1:      #191919;
+    --text-primary:   #efefef;
+    --text-secondary: #9c9c9c;
+    --gridline:       #303030;
+    --baseline:       #474747;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #338ced;
+    --series-2:       #e76624;
+    --seq-500:        #338ced;
+    --seq-300:        #1757ac;
+    --success:        #53c556;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: var(--text-secondary); font-size: 14px; line-height: 1.5; max-width: 640px; }
+  .theme-toggle {
+    border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+    border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 15px; margin: 0 0 2px; }
+  .card .desc { font-size: 13px; color: var(--text-secondary); margin: 0 0 16px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .tile .label { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 8px; }
+  .tile .value { font-size: 30px; font-weight: 600; line-height: 1; }
+  .tile .value small { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+  .legend .key { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+  .seg button {
+    appearance: none; border: 0; background: var(--surface-1); color: var(--text-secondary);
+    font-size: 13px; padding: 7px 14px; cursor: pointer; font-family: inherit;
+  }
+  .seg button.active { background: var(--series-1); color: #ffffff; }
+  .seg button + button { border-left: 1px solid var(--border); }
+
+  svg { display: block; overflow: visible; }
+  .axis-tick { fill: var(--text-secondary); font-size: 11px; }
+  .grid-line { stroke: var(--gridline); stroke-width: 1; }
+  .baseline { stroke: var(--baseline); stroke-width: 1; }
+  .bar-label { fill: var(--text-primary); font-size: 12px; font-weight: 500; }
+  .cat-label { fill: var(--text-secondary); font-size: 12px; }
+  .bar { cursor: pointer; }
+  .bar:hover, .hbar:hover { filter: brightness(0.92); }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 20;
+    background: var(--text-primary); color: var(--page-plane);
+    font-size: 12px; line-height: 1.4; padding: 7px 10px; border-radius: 6px;
+    opacity: 0; transform: translate(-50%, -100%); transition: opacity 0.08s ease;
+    white-space: nowrap;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip b { font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--gridline); }
+  th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+
+  footer { color: var(--text-secondary); font-size: 12px; margin-top: 8px; line-height: 1.6; }
+  footer a { color: inherit; }
+
+  @media (max-width: 720px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap viz-root">
+
+  <header>
+    <div>
+      <h1>Embarazo infantil en Coahuila — SINAC 2025</h1>
+      <div class="subtitle">
+        Madres menores de 15 años, microdatos de nacimientos del SINAC 2025
+        (Datos Abiertos DGIS, Secretaría de Salud, versión definitiva, corte 01/abr/2026).
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button">Modo oscuro</button>
+  </header>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="label">Madres &lt;15 años — residencia</div>
+      <div class="value">170 <small>/ 38,122</small></div>
+    </div>
+    <div class="tile">
+      <div class="label">Madres &lt;15 años — ocurrencia</div>
+      <div class="value">173 <small>/ 38,975</small></div>
+    </div>
+    <div class="tile">
+      <div class="label">Padre adulto (≥18) en casos &lt;15</div>
+      <div class="value">30.0% <small>residencia</small></div>
+    </div>
+    <div class="tile">
+      <div class="label">Brecha etaria promedio</div>
+      <div class="value">7.5 <small>años, casos con padre adulto</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Edad simple de la madre</h2>
+    <div class="desc">Casos de embarazo infantil (&lt;15 años) por edad exacta — ambos universos.</div>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--series-1)"></span>Residencia (170)</span>
+      <span class="key"><span class="swatch" style="background:var(--series-2)"></span>Ocurrencia (173)</span>
+    </div>
+    <div id="chartEdadSimple"></div>
+  </div>
+
+  <div class="card">
+    <h2>Distribución por municipio</h2>
+    <div class="desc">Municipios con más casos de embarazo infantil (&lt;15 años). Cambia entre residencia de la madre y ocurrencia del parto.</div>
+    <div class="seg" id="munToggle">
+      <button data-u="residencia" class="active" type="button">Residencia</button>
+      <button data-u="ocurrencia" type="button">Ocurrencia</button>
+    </div>
+    <div id="chartMunicipio"></div>
+  </div>
+
+  <div class="card">
+    <h2>Clasificación del padre</h2>
+    <div class="desc">Edad del padre respecto a la de la madre en los casos de embarazo infantil.</div>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--series-1)"></span>Residencia (170)</span>
+      <span class="key"><span class="swatch" style="background:var(--series-2)"></span>Ocurrencia (173)</span>
+    </div>
+    <div id="chartClasificacion"></div>
+  </div>
+
+  <div class="card">
+    <h2>Top 10 — mayor brecha etaria padre-madre</h2>
+    <div class="desc">Universo de residencia. La fecha de nacimiento del bebé se generaliza a mes-año por tamaño de celda pequeño.</div>
+    <table id="tablaTop10">
+      <thead>
+        <tr>
+          <th>#</th><th>Edad madre</th><th>Edad padre</th><th class="num">Brecha</th>
+          <th>Municipio (residencia)</th><th>Mes nac. bebé</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <footer>
+    Fuente: SINAC 2025, Datos Abiertos DGIS / Secretaría de Salud (versión definitiva, corte 01/abr/2026).
+    Datos completos, metodología y tablas en
+    <a href="https://github.com/gonzaloovi/embarazo-infantil-coahuila-sinac2025">este repositorio</a>.
+  </footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ---------- data (from data/*.csv in this repo) ----------
+const edadSimple = {
+  categories: ["10", "11", "12", "13", "14"],
+  residencia: [0, 1, 4, 21, 144],
+  ocurrencia: [0, 1, 4, 21, 147],
+};
+
+const municipios = {
+  residencia: {
+    top: [
+      ["Saltillo", 46], ["Torreón", 23], ["Acuña", 14], ["Matamoros", 12],
+      ["Piedras Negras", 12], ["Ramos Arizpe", 9], ["Monclova", 9],
+      ["Sabinas", 6], ["Nava", 5],
+    ],
+    otrosLabel: "Otros (14 municipios)", otrosValue: 34, total: 170,
+  },
+  ocurrencia: {
+    top: [
+      ["Saltillo", 56], ["Torreón", 32], ["Piedras Negras", 16], ["Monclova", 15],
+      ["Acuña", 14], ["Matamoros", 7], ["Ramos Arizpe", 6], ["San Juan de Sabinas", 6],
+      ["Allende", 6],
+    ],
+    otrosLabel: "Otros (5 municipios)", otrosValue: 15, total: 173,
+  },
+};
+
+const clasificacion = {
+  categories: ["Adulto (≥18)", "Menor de edad (<18)", "No especificado"],
+  residencia: [51, 97, 22],
+  ocurrencia: [52, 99, 22],
+};
+
+const top10 = [
+  [1, 11, 36, 25, "Saltillo", "jun-2025"],
+  [2, 14, 38, 24, "Torreón", "mar-2025"],
+  [3, 14, 35, 21, "San Pedro", "sep-2025"],
+  [4, 14, 31, 17, "Saltillo", "dic-2025"],
+  [5, 14, 28, 14, "Saltillo", "nov-2025"],
+  [6, 13, 24, 11, "Ramos Arizpe", "mar-2025"],
+  [7, 13, 23, 10, "Ramos Arizpe", "jun-2025"],
+  [8, 14, 24, 10, "Acuña", "feb-2025"],
+  [9, 14, 24, 10, "Frontera", "feb-2025"],
+  [10, 14, 24, 10, "Saltillo", "jul-2025"],
+];
+
+// ---------- helpers ----------
+const tooltip = document.getElementById("tooltip");
+function showTip(evt, html) {
+  tooltip.innerHTML = html;
+  tooltip.classList.add("show");
+  moveTip(evt);
+}
+function moveTip(evt) {
+  tooltip.style.left = evt.clientX + "px";
+  tooltip.style.top = (evt.clientY - 12) + "px";
+}
+function hideTip() { tooltip.classList.remove("show"); }
+
+function svgEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+// ---------- grouped vertical bar chart (edad simple, clasificacion) ----------
+function groupedBarChart(container, categories, seriesA, seriesB, opts) {
+  opts = opts || {};
+  const W = container.clientWidth || 700, H = 220;
+  const padL = 34, padR = 8, padT = 10, padB = 28;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = Math.max(1, ...seriesA, ...seriesB);
+  const niceMax = Math.ceil(maxVal / 10) * 10 || maxVal;
+  const groupW = plotW / categories.length;
+  const barW = Math.min(24, groupW * 0.32);
+  const gap = 4;
+
+  const svg = svgEl("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+
+  // gridlines (4 steps)
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const v = (niceMax / steps) * i;
+    const y = padT + plotH - (v / niceMax) * plotH;
+    svg.appendChild(svgEl("line", { x1: padL, x2: W - padR, y1: y, y2: y, class: i === 0 ? "baseline" : "grid-line" }));
+    const t = svgEl("text", { x: padL - 8, y: y + 4, class: "axis-tick", "text-anchor": "end" });
+    t.textContent = Math.round(v);
+    svg.appendChild(t);
+  }
+
+  categories.forEach((cat, i) => {
+    const gx = padL + i * groupW;
+    const cx = gx + groupW / 2;
+
+    [[seriesA[i], "var(--series-1)", "Residencia"], [seriesB[i], "var(--series-2)", "Ocurrencia"]].forEach(([val, color, name], si) => {
+      const barH = (val / niceMax) * plotH;
+      const x = cx - barW - gap / 2 + si * (barW + gap);
+      const y = padT + plotH - barH;
+      const rect = svgEl("rect", {
+        x, y: barH > 0 ? y : padT + plotH - 1, width: barW, height: Math.max(barH, val > 0 ? 1 : 0),
+        rx: 4, fill: color, class: "bar",
+      });
+      rect.addEventListener("mousemove", (e) => showTip(e, `<b>${name}</b> · ${opts.catLabel || "categoría"} ${cat}<br>${val} caso${val === 1 ? "" : "s"}`));
+      rect.addEventListener("mouseleave", hideTip);
+      svg.appendChild(rect);
+      if (val > 0 && (opts.directLabel === "always" || (opts.directLabel === "extremes" && val === maxVal))) {
+        const lbl = svgEl("text", { x: x + barW / 2, y: y - 6, class: "bar-label", "text-anchor": "middle" });
+        lbl.textContent = val;
+        svg.appendChild(lbl);
+      }
+    });
+
+    const catLbl = svgEl("text", { x: cx, y: padT + plotH + 18, class: "cat-label", "text-anchor": "middle" });
+    catLbl.textContent = cat;
+    svg.appendChild(catLbl);
+  });
+
+  container.innerHTML = "";
+  container.appendChild(svg);
+}
+
+// ---------- horizontal ranked bar chart (municipios) ----------
+function rankedBarChart(container, rows, opts) {
+  opts = opts || {};
+  const W = container.clientWidth || 700;
+  const rowH = 26, gap = 10;
+  const padL = 150, padR = 46, padT = 6, padB = 6;
+  const H = rows.length * (rowH + gap) - gap + padT + padB;
+  const plotW = W - padL - padR;
+  const maxVal = Math.max(1, ...rows.map(r => r[1]));
+
+  const svg = svgEl("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+
+  rows.forEach(([name, val], i) => {
+    const y = padT + i * (rowH + gap);
+    const barW = (val / maxVal) * plotW;
+
+    const label = svgEl("text", { x: padL - 12, y: y + rowH / 2 + 4, class: "cat-label", "text-anchor": "end" });
+    label.textContent = name;
+    svg.appendChild(label);
+
+    svg.appendChild(svgEl("line", {
+      x1: padL, x2: padL, y1: y, y2: y + rowH, class: "baseline",
+    }));
+
+    const rect = svgEl("rect", {
+      x: padL, y, width: Math.max(barW, 1), height: rowH, rx: 4,
+      fill: opts.color || "var(--seq-500)", class: "bar",
+    });
+    rect.addEventListener("mousemove", (e) => showTip(e, `<b>${name}</b><br>${val} caso${val === 1 ? "" : "s"}`));
+    rect.addEventListener("mouseleave", hideTip);
+    svg.appendChild(rect);
+
+    const valLbl = svgEl("text", { x: padL + barW + 8, y: y + rowH / 2 + 4, class: "bar-label" });
+    valLbl.textContent = val;
+    svg.appendChild(valLbl);
+  });
+
+  container.innerHTML = "";
+  container.appendChild(svg);
+}
+
+// ---------- render ----------
+function renderEdadSimple() {
+  groupedBarChart(document.getElementById("chartEdadSimple"), edadSimple.categories, edadSimple.residencia, edadSimple.ocurrencia, { catLabel: "años", directLabel: "always" });
+}
+
+function renderMunicipio(universo) {
+  const d = municipios[universo];
+  const rows = d.top.concat([[d.otrosLabel, d.otrosValue]]);
+  rankedBarChart(document.getElementById("chartMunicipio"), rows, {
+    color: universo === "residencia" ? "var(--series-1)" : "var(--series-2)",
+  });
+}
+
+function renderClasificacion() {
+  groupedBarChart(document.getElementById("chartClasificacion"), clasificacion.categories, clasificacion.residencia, clasificacion.ocurrencia, { catLabel: "", directLabel: "always" });
+}
+
+function renderTop10() {
+  const tbody = document.querySelector("#tablaTop10 tbody");
+  tbody.innerHTML = top10.map(([rank, em, ep, brecha, mun, mes]) => `
+    <tr>
+      <td>${rank}</td>
+      <td class="num">${em}</td>
+      <td class="num">${ep}</td>
+      <td class="num">${brecha}</td>
+      <td>${mun}</td>
+      <td>${mes}</td>
+    </tr>`).join("");
+}
+
+let currentUniverso = "residencia";
+document.getElementById("munToggle").addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  currentUniverso = btn.dataset.u;
+  document.querySelectorAll("#munToggle button").forEach(b => b.classList.toggle("active", b === btn));
+  renderMunicipio(currentUniverso);
+});
+
+window.addEventListener("mousemove", moveTip);
+
+function renderAll() {
+  renderEdadSimple();
+  renderMunicipio(currentUniverso);
+  renderClasificacion();
+  renderTop10();
+}
+renderAll();
+window.addEventListener("resize", () => {
+  clearTimeout(window.__rz);
+  window.__rz = setTimeout(renderAll, 120);
+});
+
+// ---------- theme toggle ----------
+const themeBtn = document.getElementById("themeToggle");
+function applyTheme(t) {
+  if (t) { document.documentElement.setAttribute("data-theme", t); themeBtn.textContent = t === "dark" ? "Modo claro" : "Modo oscuro"; }
+  else { document.documentElement.removeAttribute("data-theme"); themeBtn.textContent = "Modo oscuro"; }
+}
+let manualTheme = null;
+themeBtn.addEventListener("click", () => {
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const current = document.documentElement.getAttribute("data-theme") || (prefersDark ? "dark" : "light");
+  manualTheme = current === "dark" ? "light" : "dark";
+  applyTheme(manualTheme);
+});
+</script>
+</body>
+</html>
